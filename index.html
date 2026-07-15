@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💰  Bank Management System</h1>
+
+        <div id="authSection" class="card">
+            <h2>Login / Create Account</h2>
+            <input type="text" id="nameInput" placeholder="Full Name">
+            <input type="number" id="initialDeposit" placeholder="Initial Deposit">
+            <input type="password" id="pinInput" placeholder="4-Digit PIN">
+            <button id="createBtn">Create Account</button>
+            <hr>
+            <input type="number" id="loginAccNum" placeholder="Account Number">
+            <input type="password" id="loginPin" placeholder="PIN">
+            <button id="loginBtn">Login</button>
+            <p id="authMsg"></p>
+        </div>
+
+        <div id="dashboard" class="card hidden">
+            <div class="header">
+                <h2>Welcome, <span id="userName"></span></h2>
+                <button id="logoutBtn">Logout</button>
+            </div>
+            <p><strong>Account #:</strong> <span id="accNumber"></span></p>
+            <p class="balance"><strong>Balance:</strong> Rs. <span id="balance">0</span></p>
+
+            <div class="actions">
+                <input type="number" id="amountInput" placeholder="Enter Amount">
+                <button id="depositBtn" class="green">Deposit</button>
+                <button id="withdrawBtn" class="red">Withdraw</button>
+                <input type="number" id="transferAccNum" placeholder="Transfer to Account #">
+                <button id="transferBtn" class="blue">Transfer</button>
+            </div>
+            <p id="actionMsg"></p>
+
+            <div class="history-header">
+                <h3>Transaction History</h3>
+                <div class="history-controls">
+                    <select id="filterType">
+                        <option value="all">All</option>
+                        <option value="credit">Deposit Only</option>
+                        <option value="debit">Withdraw Only</option>
+                    </select>
+                    <button id="exportBtn">📥 Export CSV</button>
+                    <button id="clearHistoryBtn" class="red small">Clear</button>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="transactionTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Balance After</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionList"></tbody>
+                </table>
+                <p id="noTransaction" class="hidden">No transactions found</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
